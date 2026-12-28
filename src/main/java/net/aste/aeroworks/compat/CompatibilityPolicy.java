@@ -4,6 +4,10 @@ package net.aste.aeroworks.compat;
 public final class CompatibilityPolicy {
     private CompatibilityPolicy() {}
     public static boolean apply(String name, boolean atmospheric, boolean deepSeas) {
+        return apply(name,atmospheric,deepSeas,false);
+    }
+    public static boolean apply(String name, boolean atmospheric, boolean deepSeas, boolean aviate) {
+        if (name.contains(".aviate.")) return aviate;
         if (name.contains(".atmospheric.")) return atmospheric;
         if (name.contains(".deepseas.") && !deepSeas) return false;
         if (atmospheric && (name.contains(".waves.") || name.endsWith(".WaveShaderMixin")
@@ -12,3 +16,4 @@ public final class CompatibilityPolicy {
         return true;
     }
 }
+
