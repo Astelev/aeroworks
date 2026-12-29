@@ -49,7 +49,10 @@
     "aviate.AviateWireDisconnectMixin",
     "aviate.AviateWireEndpointMixin",
     "aviate.AviateWireNodeMixin",
-    "aviate.AviateWireNodePacketMixin"
+    "aviate.AviateWireNodePacketMixin",
+    "aviate.AviateTorsionBearingMixin",
+    "aviate.AviateTypewriterEntriesAccess",
+    "aviate.AviateLinkedTypewriterMixin"
   ],
   "plugin": "net.aste.aeroworks.compat.CompatibilityPlugin"
 }
