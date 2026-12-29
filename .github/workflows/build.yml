@@ -48,6 +48,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: aeroworks-1.0.13
+          name: aeroworks-1.0.13-diag.1
           path: build/libs/*.jar
 

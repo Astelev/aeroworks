@@ -3,5 +3,10 @@
   "aste_aeroworks.failure.repair_hint": "Починка: нажмите ключом по блоку",
   "aste_aeroworks.failure.repaired": "Блок отремонтирован",
   "aste_aeroworks.aviate.wire_reset": "Приводные тросы сняты (%s отрезков)",
-  "aste_aeroworks.aviate.wire_reset_unavailable": "Для сброса контура загрузите все его узлы"
+  "aste_aeroworks.aviate.wire_reset_unavailable": "Для сброса контура загрузите все его узлы",
+  "aeroworks.bearingtrace.active": "Запись подшипников Aviate уже идёт.",
+  "aeroworks.bearingtrace.inactive": "Запись подшипников Aviate не запущена.",
+  "aeroworks.bearingtrace.started": "Запущена запись подшипников Aviate на %s секунд.",
+  "aeroworks.bearingtrace.saved": "Журнал подшипников Aviate сохранён в %s",
+  "aeroworks.bearingtrace.failed": "Не удалось сохранить журнал подшипников Aviate. Подробности в журнале сервера."
 }

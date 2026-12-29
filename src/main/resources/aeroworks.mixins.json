@@ -51,6 +51,9 @@
     "aviate.AviateWireNodeMixin",
     "aviate.AviateWireNodePacketMixin",
     "aviate.AviateTorsionBearingMixin",
+    "aviate.AviateSimulatedBearingTraceMixin",
+    "aviate.AviateSwivelTraceMixin",
+    "aviate.AviateContraptionBearingTraceMixin",
     "aviate.AviateTypewriterEntriesAccess",
     "aviate.AviateLinkedTypewriterMixin"
   ],

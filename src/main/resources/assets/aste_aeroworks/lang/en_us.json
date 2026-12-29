@@ -3,5 +3,10 @@
   "aste_aeroworks.failure.repair_hint": "Repair: right-click the block with a wrench",
   "aste_aeroworks.failure.repaired": "Block repaired",
   "aste_aeroworks.aviate.wire_reset": "Drive wires removed (%s segments)",
-  "aste_aeroworks.aviate.wire_reset_unavailable": "The whole drive network must be loaded to disconnect it"
+  "aste_aeroworks.aviate.wire_reset_unavailable": "The whole drive network must be loaded to disconnect it",
+  "aeroworks.bearingtrace.active": "Aviate bearing recording is already running.",
+  "aeroworks.bearingtrace.inactive": "No Aviate bearing recording is running.",
+  "aeroworks.bearingtrace.started": "Recording Aviate bearings for %s seconds.",
+  "aeroworks.bearingtrace.saved": "Aviate bearing recording saved to %s",
+  "aeroworks.bearingtrace.failed": "Could not save the Aviate bearing recording. See the server log."
 }
