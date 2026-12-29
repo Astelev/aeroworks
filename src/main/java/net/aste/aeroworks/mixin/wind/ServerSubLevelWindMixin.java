@@ -39,6 +39,9 @@ public abstract class ServerSubLevelWindMixin {
             Pose3d localPose, double timeStep, Vector3dc linearVelocity, Vector3dc angularVelocity,
             Vector3d linearImpulse, Vector3d angularImpulse,
             BlockSubLevelLiftProvider.LiftProviderGroup group) {
+        if(net.aste.aeroworks.compat.WaterSurfaceDispatch.contribute(provider,context,subLevel,localPose,
+                timeStep,linearVelocity,angularVelocity,linearImpulse,angularImpulse,group,
+                aste_aeroworks$aerodynamics.enabled()))return;
         if (!aste_aeroworks$wind.ready()) {
             // One field query per body/substep, shared by ordinary and nested surfaces.
             var position = subLevel.logicalPose().position();
@@ -55,6 +58,11 @@ public abstract class ServerSubLevelWindMixin {
                 }
             }
         }
+        // Aviate's own airfoils include planform area, camber and control modules.
+        // Forward the same cached relative wind and scaled timestep exactly once.
+        if(net.aste.aeroworks.compat.AirSurfaceDispatch.contribute(provider,context,subLevel,localPose,
+                aste_aeroworks$wind.aerodynamicTimeStep(timeStep),aste_aeroworks$wind.velocity(linearVelocity),
+                angularVelocity,linearImpulse,angularImpulse,group))return;
         if(aste_aeroworks$aerodynamics.enabled()) {
             aste_aeroworks$aerodynamics.add(provider,context,subLevel,localPose,aste_aeroworks$wind.aerodynamicTimeStep(timeStep),
                     aste_aeroworks$wind.velocity(linearVelocity),angularVelocity,group);
@@ -74,3 +82,4 @@ public abstract class ServerSubLevelWindMixin {
     }
 
 }
+
