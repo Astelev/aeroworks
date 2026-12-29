@@ -65,7 +65,8 @@ import json
 path = root/'src/main/resources/data/aste_aeroworks/tags/block/altitude_sensitive_propellers.json'
 blocks = json.loads(path.read_text())['values']
 assert {v['id'] for v in blocks}=={'aeronautics:wooden_propeller','aeronautics:andesite_propeller',
-        'aeronautics:smart_propeller','aeronautics:propeller_bearing','aeronautics:gyroscopic_propeller_bearing'}
+        'aeronautics:smart_propeller','aeronautics:propeller_bearing','aeronautics:gyroscopic_propeller_bearing',
+        'create_aviate:propeller_mount'}
 assert all(v.get('required') is False for v in blocks)
 assert 'atmosphere.PropellerAtmosphereMixin' in json.loads((root/'src/main/resources/aeroworks.mixins.json').read_text())['mixins']
 print('Propeller hooks: projected world height, one existing pressure sample, tagged propellers only, retained base pressure and no extra chunk/block reads verified')
@@ -76,3 +77,4 @@ assert aero.count('DimensionPhysicsData.getAirPressure(')==1
 assert aero.index('pose.transformPosition(point,worldPoint)')<aero.index('DimensionPhysicsData.getAirPressure(body.getLevel(),worldPoint)')
 assert 'SurfaceAerodynamics.calculate(velocity,normal,density,' in aero
 print('Passive solver atmosphere: one shared density sample at the transformed surface position, supplied to lift and both drag coefficients')
+

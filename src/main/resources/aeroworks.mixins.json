@@ -37,7 +37,9 @@
     "atmospheric.AtmosphericSailTurbulenceMixin",
     "atmospheric.AtmosphericWingSoaringMixin",
     "deepseas.DeepSeasSailHeadingMixin",
-    "deepseas.DeepSeasRudderWaterMixin"
+    "deepseas.DeepSeasRudderWaterMixin",
+    "aviate.AviateWingMixin",
+    "aviate.AviatePropellerFailureMixin"
   ],
   "plugin": "net.aste.aeroworks.compat.CompatibilityPlugin"
 }

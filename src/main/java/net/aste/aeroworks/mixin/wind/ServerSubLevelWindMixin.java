@@ -58,6 +58,11 @@ public abstract class ServerSubLevelWindMixin {
                 }
             }
         }
+        // Aviate's own airfoils include planform area, camber and control modules.
+        // Forward the same cached relative wind and scaled timestep exactly once.
+        if(net.aste.aeroworks.compat.AirSurfaceDispatch.contribute(provider,context,subLevel,localPose,
+                aste_aeroworks$wind.aerodynamicTimeStep(timeStep),aste_aeroworks$wind.velocity(linearVelocity),
+                angularVelocity,linearImpulse,angularImpulse,group))return;
         if(aste_aeroworks$aerodynamics.enabled()) {
             aste_aeroworks$aerodynamics.add(provider,context,subLevel,localPose,aste_aeroworks$wind.aerodynamicTimeStep(timeStep),
                     aste_aeroworks$wind.velocity(linearVelocity),angularVelocity,group);
@@ -77,3 +82,4 @@ public abstract class ServerSubLevelWindMixin {
     }
 
 }
+
