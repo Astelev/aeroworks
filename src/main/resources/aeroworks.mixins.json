@@ -15,7 +15,8 @@
     "rain.CloudRainQuadMixin",
     "deepseas.DeepSeasVaneAlignmentMixin",
     "aviate.AviateHoseCuttingMixin",
-    "aviate.AviateHoseOverlayMixin"
+    "aviate.AviateHoseOverlayMixin",
+    "aviate.AviateWireNodeOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -43,7 +44,12 @@
     "aviate.AviateWingMixin",
     "aviate.AviatePropellerFailureMixin",
     "aviate.AviateHoseConnectorMixin",
-    "aviate.AviateVirtualHosesMixin"
+    "aviate.AviateVirtualHosesMixin",
+    "aviate.AviateWireRouteMixin",
+    "aviate.AviateWireDisconnectMixin",
+    "aviate.AviateWireEndpointMixin",
+    "aviate.AviateWireNodeMixin",
+    "aviate.AviateWireNodePacketMixin"
   ],
   "plugin": "net.aste.aeroworks.compat.CompatibilityPlugin"
 }
