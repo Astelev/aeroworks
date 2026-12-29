@@ -27,6 +27,15 @@ public final class PropellerProfileTest {
         check(P.efficiency(1000)>0,"No artificial hard altitude cutoff");
         check(new PropellerProfile(128,512).efficiency(600)>P.efficiency(600),"Larger scale preserves thrust longer");
         check(new PropellerProfile(256,256).efficiency(600)>P.efficiency(600),"Later onset preserves thrust longer");
+        var aviate = PropellerProfile.AVIATE_DEFAULT;
+        near(aviate.efficiency(256), 1, 0);
+        near(aviate.efficiency(640), Math.exp(-1), 1e-12);
+        for (int y = 257; y <= 1024; y++) {
+            check(aviate.efficiency(y) > P.efficiency(y), "Aviate retains more thrust at altitude");
+            check(aviate.efficiency(y) < aviate.efficiency(y - 1), "Aviate thrust fades above its onset");
+        }
+        check(air.density(600) * aviate.efficiency(600) > .25, "Aviate retains useful thrust at Y600");
+        check(air.density(1000) * aviate.efficiency(1000) < .01, "Aviate retains less than one percent thrust at Y1000");
         near(P.efficiency(Double.NaN),0,0);near(P.efficiency(Double.POSITIVE_INFINITY),0,0);near(P.efficiency(Double.NEGATIVE_INFINITY),1,0);
         for(double[] values:new double[][]{{128,0},{128,-1},{128,Double.NaN},{Double.POSITIVE_INFINITY,256}}) {
             boolean failed=false;

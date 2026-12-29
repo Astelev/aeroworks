@@ -2,6 +2,7 @@ package net.aste.aeroworks;
 
 import java.util.List;
 
+import net.aste.aeroworks.atmosphere.PropellerProfile;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -252,6 +253,8 @@ public class Config {
     public static final ModConfigSpec.BooleanValue PROPELLER_ALTITUDE_ENABLED;
     public static final ModConfigSpec.DoubleValue PROPELLER_FADE_START;
     public static final ModConfigSpec.DoubleValue PROPELLER_SCALE_HEIGHT;
+    public static final ModConfigSpec.DoubleValue AVIATE_PROPELLER_FADE_START;
+    public static final ModConfigSpec.DoubleValue AVIATE_PROPELLER_SCALE_HEIGHT;
     static {
         BUILDER.push("propellers");
         PROPELLER_ALTITUDE_ENABLED=BUILDER.comment("Дополнительно снижать тягу винтов с высотой в измерениях включённой atmosphere. Только блоки тега aste_aeroworks:altitude_sensitive_propellers.")
@@ -261,6 +264,12 @@ public class Config {
         PROPELLER_SCALE_HEIGHT=BUILDER.comment("Подъём после fade_start_height, при котором дополнительный множитель равен 1/e. Меньше = быстрее ослабевает тяга.",
                 "Множитель = exp(-((Y-fade_start_height)/scale_height)^2), только выше начала перехода.")
                 .defineInRange("scale_height",256.0,1.0,1000000.0);
+        BUILDER.push("aviate");
+        AVIATE_PROPELLER_FADE_START = BUILDER.comment("Мировая Y начала дополнительного ослабления винтов Create: Aviate.")
+                .defineInRange("fade_start_height", PropellerProfile.AVIATE_DEFAULT.startHeight(), -1000000.0, 1000000.0);
+        AVIATE_PROPELLER_SCALE_HEIGHT = BUILDER.comment("Перепад высоты от начала ослабления до множителя тяги 1/e для винтов Aviate.")
+                .defineInRange("scale_height", PropellerProfile.AVIATE_DEFAULT.scaleHeight(), 1.0, 1000000.0);
+        BUILDER.pop();
         BUILDER.pop();
     }
     public static final ModConfigSpec.BooleanValue FAILURE_ENABLED;
