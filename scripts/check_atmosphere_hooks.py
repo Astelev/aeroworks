@@ -58,16 +58,22 @@ assert 'public interface PropellerAtmosphereMixin' in hook
 assert 'method="getCurrentAirPressure"' in hook and 'require=1,expect=1,allow=1' in hook
 assert 'worldPosition.y()' in hook and 'DimensionPhysicsData.getAirPressure(level,worldPosition)' in hook
 settings = (root/'src/main/java/net/aste/aeroworks/atmosphere/PropellerSettings.java').read_text()
-assert 'entity.getBlockState().is(AFFECTED)' in settings and 'AtmosphereSettings.applies(level)' in settings
-assert 'original*settings.profile().efficiency(worldY)' in settings
+assert 'state.is(AFFECTED)' in settings and 'AtmosphereSettings.applies(level)' in settings
+assert 'original * profile.efficiency(worldY)' in settings
+assert 'state.is(AVIATE) ? settings.aviate() : settings.standard()' in settings
 assert not any(word in settings+hook for word in ('level.getBlockState(', 'getChunk(', 'getChunkNow(', 'getHeight('))
 import json
 path = root/'src/main/resources/data/aste_aeroworks/tags/block/altitude_sensitive_propellers.json'
 blocks = json.loads(path.read_text())['values']
 assert {v['id'] for v in blocks}=={'aeronautics:wooden_propeller','aeronautics:andesite_propeller',
         'aeronautics:smart_propeller','aeronautics:propeller_bearing','aeronautics:gyroscopic_propeller_bearing',
-        'create_aviate:propeller_mount'}
+        'create_aviate:propeller_mount','create_aviate:large_propeller_hub'}
 assert all(v.get('required') is False for v in blocks)
+aviate_blocks = json.loads(path.with_name('aviate_altitude_propellers.json').read_text())['values']
+assert aviate_blocks == [
+    {'id': 'create_aviate:propeller_mount', 'required': False},
+    {'id': 'create_aviate:large_propeller_hub', 'required': False},
+]
 assert 'atmosphere.PropellerAtmosphereMixin' in json.loads((root/'src/main/resources/aeroworks.mixins.json').read_text())['mixins']
 print('Propeller hooks: projected world height, one existing pressure sample, tagged propellers only, retained base pressure and no extra chunk/block reads verified')
 

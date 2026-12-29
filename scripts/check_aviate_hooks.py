@@ -27,6 +27,7 @@ def method(code, name):
 with zipfile.ZipFile(jar) as z:
     assert 'modId="create_aviate"' in z.read('META-INF/neoforge.mods.toml').decode().replace(' ', '')
     assert 'assets/create_aviate/blockstates/propeller_mount.json' in z.namelist()
+    assert 'assets/create_aviate/blockstates/large_propeller_hub.json' in z.namelist()
 propeller = inspect('com.cappe.aviate.content.PropellerMountBlockEntity')
 assert 'BasePropellerBlockEntity' in propeller.split('{')[0]
 assert 'getSpeed:()F' in method(propeller, 'getBlockDirection'), 'Constructor-time virtual speed access changed'
@@ -45,6 +46,7 @@ for name in ('AircraftEngineBlockEntity', 'TurbopropEngineBlockEntity'):
     assert 'public float getSpeed(' not in code, 'Constructor-safe kinetic hook must remain inherited'
 tag = json.loads((root / 'src/main/resources/data/aste_aeroworks/tags/block/altitude_sensitive_propellers.json').read_text())
 assert {'id': 'create_aviate:propeller_mount', 'required': False} in tag['values']
+assert {'id': 'create_aviate:large_propeller_hub', 'required': False} in tag['values']
 mixins = json.loads((root / 'src/main/resources/aeroworks.mixins.json').read_text())
 assert all('aviate.' + name in mixins['mixins'] for name in (
     'AviateWingMixin', 'AviatePropellerFailureMixin', 'AviateHoseConnectorMixin', 'AviateVirtualHosesMixin',
