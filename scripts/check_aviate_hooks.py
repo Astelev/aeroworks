@@ -45,7 +45,37 @@ for name in ('AircraftEngineBlockEntity', 'TurbopropEngineBlockEntity'):
     assert 'public float getSpeed(' not in code, 'Constructor-safe kinetic hook must remain inherited'
 tag = json.loads((root / 'src/main/resources/data/aste_aeroworks/tags/block/altitude_sensitive_propellers.json').read_text())
 assert {'id': 'create_aviate:propeller_mount', 'required': False} in tag['values']
-mixins = json.loads((root / 'src/main/resources/aeroworks.mixins.json').read_text())['mixins']
-assert all('aviate.' + m in mixins for m in ('AviateWingMixin', 'AviatePropellerFailureMixin'))
+mixins = json.loads((root / 'src/main/resources/aeroworks.mixins.json').read_text())
+assert all('aviate.' + name in mixins['mixins'] for name in (
+    'AviateWingMixin', 'AviatePropellerFailureMixin', 'AviateHoseConnectorMixin', 'AviateVirtualHosesMixin',
+))
+assert all('aviate.' + name in mixins['client'] for name in ('AviateHoseCuttingMixin', 'AviateHoseOverlayMixin'))
+
+connector = inspect('com.cappe.aviate.content.HoseConnectorBlockEntity')
+detach = method(connector, 'detach')
+assert detach.count('VirtualHoseConnectors.findEnd:') == 1
+assert detach.index('aastore') < detach.index('VirtualHoseConnectors.findEnd:')
+assert method(connector, 'brushHose').count('VirtualHoseConnectors.findEnd:') == 1
+ray = method(connector, 'rayHitsHose')
+assert ray.count('VirtualHoseConnectors.findEnd:') == 1
+assert ray.count('HoseGeometry.worldPort:') == 2
+assert ray.count('Player.getEyePosition:()') == ray.count('Player.getViewVector:(F)') == 1
+assert method(connector, 'tickLink').count('VirtualHoseConnectors.findLinked:') == 1
+assert 'sendData:()V' in method(connector, 'syncLink')
+
+virtual = inspect('com.cappe.aviate.content.VirtualHoseConnectors')
+tick = method(virtual, 'onLevelTick')
+assert tick.count('VirtualHoseConnectors$Index.remove:') == 1
+assert 'disconnectAll:(Z)V' in tick
+assert 'VirtualHoseConnectors$Data.save:' in method(virtual, 'snapshot')
+assert 'HoseConnectorBlockEntity.importVirtual:' in method(virtual, 'restore')
+assert 'PacketDistributor.sendToPlayersInDimension:' in method(virtual, 'sync')
+cutting = method(inspect('com.cappe.aviate.client.HoseCuttingInteraction'), 'onInteraction')
+overlay = method(inspect('com.cappe.aviate.client.HosePortOverlay'), 'onRenderLevel')
+assert cutting.count('LocalPlayer.getEyePosition:()') == cutting.count('LocalPlayer.getViewVector:(F)') == 1
+assert overlay.count('LocalPlayer.getEyePosition:(F)') == 2
+assert overlay.count('LocalPlayer.getViewVector:(F)') == 3
+
 print('Aviate contracts verified: constructor RPM, overridden thrust, inherited pressure, native airfoil/blade branches and engine inheritance')
+print('Hose contracts verified: reciprocal detach, tool rays, orphan detection, virtual snapshot and restoration')
 print('Audited JAR SHA-256:', hashlib.sha256(jar.read_bytes()).hexdigest())
