@@ -13,7 +13,9 @@
     "client.WaveRendererMixin",
     "rain.CloudRainWorldMixin",
     "rain.CloudRainQuadMixin",
-    "deepseas.DeepSeasVaneAlignmentMixin"
+    "deepseas.DeepSeasVaneAlignmentMixin",
+    "aviate.AviateHoseCuttingMixin",
+    "aviate.AviateHoseOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -39,7 +41,9 @@
     "deepseas.DeepSeasSailHeadingMixin",
     "deepseas.DeepSeasRudderWaterMixin",
     "aviate.AviateWingMixin",
-    "aviate.AviatePropellerFailureMixin"
+    "aviate.AviatePropellerFailureMixin",
+    "aviate.AviateHoseConnectorMixin",
+    "aviate.AviateVirtualHosesMixin"
   ],
   "plugin": "net.aste.aeroworks.compat.CompatibilityPlugin"
 }
