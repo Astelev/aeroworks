@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    { "id": "create_aviate:propeller_mount", "required": false }
+    { "id": "create_aviate:propeller_mount", "required": false },
+    { "id": "create_aviate:large_propeller_hub", "required": false }
   ]
 }

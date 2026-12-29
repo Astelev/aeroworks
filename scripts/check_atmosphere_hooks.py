@@ -67,10 +67,13 @@ path = root/'src/main/resources/data/aste_aeroworks/tags/block/altitude_sensitiv
 blocks = json.loads(path.read_text())['values']
 assert {v['id'] for v in blocks}=={'aeronautics:wooden_propeller','aeronautics:andesite_propeller',
         'aeronautics:smart_propeller','aeronautics:propeller_bearing','aeronautics:gyroscopic_propeller_bearing',
-        'create_aviate:propeller_mount'}
+        'create_aviate:propeller_mount','create_aviate:large_propeller_hub'}
 assert all(v.get('required') is False for v in blocks)
 aviate_blocks = json.loads(path.with_name('aviate_altitude_propellers.json').read_text())['values']
-assert aviate_blocks == [{'id': 'create_aviate:propeller_mount', 'required': False}]
+assert aviate_blocks == [
+    {'id': 'create_aviate:propeller_mount', 'required': False},
+    {'id': 'create_aviate:large_propeller_hub', 'required': False},
+]
 assert 'atmosphere.PropellerAtmosphereMixin' in json.loads((root/'src/main/resources/aeroworks.mixins.json').read_text())['mixins']
 print('Propeller hooks: projected world height, one existing pressure sample, tagged propellers only, retained base pressure and no extra chunk/block reads verified')
 

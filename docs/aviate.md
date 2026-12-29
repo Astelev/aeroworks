@@ -14,7 +14,7 @@ no Aviate classes or JARs are bundled in AeroWorks.
   not replace Aviate's specialised airfoil model; use Aviate's wing settings for it.
 * Both custom wing branches read Sable's shared air pressure, so AeroWorks'
   smooth configurable atmosphere applies to their lift and drag.
-* `create_aviate:propeller_mount` uses its own altitude profile in `[propellers.aviate]`.
+* The standard Aviate mount and large propeller hub use `[propellers.aviate]`.
   Above Y256, the additional thrust multiplier follows a smooth curve with a
   384-block scale. The standard atmosphere and Sable's airflow factor also apply.
 * If a propeller mount is added to the existing failure configuration, its
