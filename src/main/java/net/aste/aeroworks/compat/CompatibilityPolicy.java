@@ -7,6 +7,10 @@ public final class CompatibilityPolicy {
         return apply(name,atmospheric,deepSeas,false);
     }
     public static boolean apply(String name, boolean atmospheric, boolean deepSeas, boolean aviate) {
+        return apply(name, atmospheric, deepSeas, aviate, false);
+    }
+    public static boolean apply(String name, boolean atmospheric, boolean deepSeas, boolean aviate, boolean simulated) {
+        if (name.contains(".simulated.")) return simulated;
         if (name.contains(".aviate.")) return aviate;
         if (name.contains(".atmospheric.")) return atmospheric;
         if (name.contains(".deepseas.") && !deepSeas) return false;

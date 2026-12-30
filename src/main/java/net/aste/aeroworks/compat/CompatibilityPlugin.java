@@ -8,15 +8,16 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import net.neoforged.fml.loading.FMLLoader;
 
 public final class CompatibilityPlugin implements IMixinConfigPlugin {
-    private boolean atmospheric, deepSeas, aviate;
+    private boolean atmospheric, deepSeas, aviate, simulated;
     @Override public void onLoad(String mixinPackage) {
         var mods = FMLLoader.getLoadingModList();
         atmospheric = mods.getModFileById("aeronauticswinds") != null;
         deepSeas = mods.getModFileById("create_submarine") != null;
         aviate = mods.getModFileById("create_aviate") != null;
+        simulated = mods.getModFileById("simulated") != null;
     }
     @Override public boolean shouldApplyMixin(String target, String mixin) {
-        return CompatibilityPolicy.apply(mixin,atmospheric,deepSeas,aviate);
+        return CompatibilityPolicy.apply(mixin, atmospheric, deepSeas, aviate, simulated);
     }
     @Override public String getRefMapperConfig() { return null; }
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}
