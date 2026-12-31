@@ -5,7 +5,7 @@ import net.minecraft.world.phys.Vec3;
 
 public final class AviatePropellerSize {
     public static final float BLADE_SCALE = 1.2f;
-    public static final double THRUST_MULTIPLIER = 1.4;
+    public static final double THRUST_MULTIPLIER = 1.35;
     public static final double STRESS_MULTIPLIER = 1.3;
     public static final double AIRFLOW_MULTIPLIER = 0.7;
     public static final double ROOT_REACH = 1.5 / 16.0;
