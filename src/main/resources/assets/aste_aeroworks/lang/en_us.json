@@ -8,5 +8,9 @@
   "aeroworks.bearingtrace.inactive": "No Aviate bearing recording is running.",
   "aeroworks.bearingtrace.started": "Recording Aviate bearings for %s seconds.",
   "aeroworks.bearingtrace.saved": "Aviate bearing recording saved to %s",
-  "aeroworks.bearingtrace.failed": "Could not save the Aviate bearing recording. See the server log."
+  "aeroworks.bearingtrace.failed": "Could not save the Aviate bearing recording. See the server log.",
+  "aste_aeroworks.aviate.blades.standard": "Standard blades",
+  "aste_aeroworks.aviate.blades.enlarged": "Enlarged blades (+20%%, max %s per rotor)",
+  "aste_aeroworks.aviate.blades.too_many": "Remove blades until each rotor has at most %s.",
+  "aste_aeroworks.aviate.blades.hint": "Sneak and right-click with the Aviate ratchet to change blade size."
 }

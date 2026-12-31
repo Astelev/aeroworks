@@ -16,7 +16,9 @@
     "deepseas.DeepSeasVaneAlignmentMixin",
     "aviate.AviateHoseCuttingMixin",
     "aviate.AviateHoseOverlayMixin",
-    "aviate.AviateWireNodeOverlayMixin"
+    "aviate.AviateWireNodeOverlayMixin",
+    "aviate.AviatePropellerModelMixin",
+    "aviate.AviatePropellerSwingMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -46,6 +48,7 @@
     "simulated.TypewriterRiderProjectionMixin",
     "aviate.AviateWingMixin",
     "aviate.AviatePropellerFailureMixin",
+    "aviate.AviatePropellerSizeMixin",
     "aviate.AviateHoseConnectorMixin",
     "aviate.AviateVirtualHosesMixin",
     "aviate.AviateWireRouteMixin",

@@ -8,5 +8,9 @@
   "aeroworks.bearingtrace.inactive": "Запись подшипников Aviate не запущена.",
   "aeroworks.bearingtrace.started": "Запущена запись подшипников Aviate на %s секунд.",
   "aeroworks.bearingtrace.saved": "Журнал подшипников Aviate сохранён в %s",
-  "aeroworks.bearingtrace.failed": "Не удалось сохранить журнал подшипников Aviate. Подробности в журнале сервера."
+  "aeroworks.bearingtrace.failed": "Не удалось сохранить журнал подшипников Aviate. Подробности в журнале сервера.",
+  "aste_aeroworks.aviate.blades.standard": "Стандартные лопасти",
+  "aste_aeroworks.aviate.blades.enlarged": "Увеличенные лопасти (+20%%, до %s на ротор)",
+  "aste_aeroworks.aviate.blades.too_many": "Сними лишние лопасти. На каждом роторе должно остаться не больше %s.",
+  "aste_aeroworks.aviate.blades.hint": "Размер лопастей меняется по Shift + ПКМ трещоткой Aviate."
 }
