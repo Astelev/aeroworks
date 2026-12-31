@@ -14,8 +14,14 @@ public final class AirSurfaceDispatch {
             double timeStep,Vector3dc relativeVelocity,Vector3dc angularVelocity,
             Vector3d linearImpulse,Vector3d angularImpulse,BlockSubLevelLiftProvider.LiftProviderGroup group) {
         if(!(provider instanceof NativeAirSurface))return false;
-        provider.sable$contributeLiftAndDrag(context,body,nested,timeStep,relativeVelocity,angularVelocity,
-                linearImpulse,angularImpulse,group);
+        var step = body instanceof NativeAirSurface.Body access ? access.aeroworks$aerodynamicStep() : null;
+        boolean previous = step != null && step.setNativeSurface(true);
+        try {
+            provider.sable$contributeLiftAndDrag(context,body,nested,timeStep,relativeVelocity,angularVelocity,
+                    linearImpulse,angularImpulse,group);
+        } finally {
+            if (step != null) step.setNativeSurface(previous);
+        }
         return true;
     }
 }

@@ -17,7 +17,7 @@ public final class AerodynamicStep {
     private final Vector3d normal=new Vector3d(),point=new Vector3d(),worldPoint=new Vector3d();
     private final Vector3d lever=new Vector3d(),worldLever=new Vector3d(),velocity=new Vector3d();
     private final Vector3d airVelocity=new Vector3d(),spin=new Vector3d();
-    private boolean enabled,prepared;
+    private boolean enabled,prepared,nativeSurface;
     private long lastVisualTick=Long.MIN_VALUE;
     private int visualCount;
     private boolean visualStep;
@@ -28,9 +28,26 @@ public final class AerodynamicStep {
         enabled=Config.CONSERVATIVE_AERODYNAMICS.get();prepared=false;visualCount=0;visualStep=false;impulse.zero();torque.zero();passivity.begin();
     }
     public boolean enabled() {return enabled;}
+    public boolean setNativeSurface(boolean active) {
+        boolean previous = nativeSurface;
+        nativeSurface = active;
+        return previous;
+    }
+    public boolean addNativeFallback(BlockSubLevelLiftProvider provider, BlockSubLevelLiftProvider.LiftProviderContext context,
+            ServerSubLevel body, Pose3d nested, double timeStep, Vector3dc relativeVelocity, Vector3dc angularVelocity,
+            BlockSubLevelLiftProvider.LiftProviderGroup group, double impulseWeight) {
+        if (!enabled || !nativeSurface) return false;
+        add(provider, context, body, nested, timeStep, relativeVelocity, angularVelocity, group, impulseWeight);
+        return true;
+    }
     public void add(BlockSubLevelLiftProvider provider,BlockSubLevelLiftProvider.LiftProviderContext context,
             ServerSubLevel body,Pose3d nested,double timeStep,Vector3dc relativeVelocity,Vector3dc angularVelocity,
             BlockSubLevelLiftProvider.LiftProviderGroup group) {
+        add(provider, context, body, nested, timeStep, relativeVelocity, angularVelocity, group, 1);
+    }
+    private void add(BlockSubLevelLiftProvider provider,BlockSubLevelLiftProvider.LiftProviderContext context,
+            ServerSubLevel body,Pose3d nested,double timeStep,Vector3dc relativeVelocity,Vector3dc angularVelocity,
+            BlockSubLevelLiftProvider.LiftProviderGroup group,double impulseWeight) {
         if(!Double.isFinite(timeStep)||timeStep<=0)return;
         var pose=body.logicalPose();
         if(!prepared) {
@@ -78,7 +95,7 @@ public final class AerodynamicStep {
             if(StallVisuals.offer(level,worldPoint.x,worldPoint.y,worldPoint.z,
                     -worldLever.x*.01,-worldLever.y*.01,-worldLever.z*.01))visualCount++;
         }
-        passivity.addSurface(lever,velocity,normal,force.lift,force.normalDamping,force.baseDamping,timeStep);
+        passivity.addSurface(lever,velocity,normal,force.lift,force.normalDamping,force.baseDamping,timeStep*impulseWeight);
         force.lift.mul(timeStep);force.drag.mul(timeStep);
         if(group!=null) {
             double lift=force.lift.length(),drag=force.drag.length();

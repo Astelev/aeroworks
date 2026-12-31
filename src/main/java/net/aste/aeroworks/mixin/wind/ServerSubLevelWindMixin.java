@@ -3,6 +3,7 @@ package net.aste.aeroworks.mixin.wind;
 import dev.ryanhcode.sable.api.block.BlockSubLevelLiftProvider;
 import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
 import net.aste.aeroworks.aerodynamics.AerodynamicStep;
+import net.aste.aeroworks.compat.NativeAirSurface;
 import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.physics.config.dimension_physics.DimensionPhysicsData;
@@ -21,9 +22,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Shared body-step wind plus passive aerodynamics; the original provider remains an explicit fallback. */
 @Mixin(value = ServerSubLevel.class, remap = false)
-public abstract class ServerSubLevelWindMixin {
+public abstract class ServerSubLevelWindMixin implements NativeAirSurface.Body {
     @Unique private final StepWind aste_aeroworks$wind = new StepWind();
     @Unique private final AerodynamicStep aste_aeroworks$aerodynamics = new AerodynamicStep();
+
+    @Override
+    public AerodynamicStep aeroworks$aerodynamicStep() {
+        return aste_aeroworks$aerodynamics;
+    }
 
     @Inject(method = "prePhysicsTick", at = @At("HEAD"))
     private void aste_aeroworks$beginWindStep(CallbackInfo ci) {
